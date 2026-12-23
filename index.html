@@ -10223,5 +10223,39 @@ body.c-enter #tab-dashboard{
   opacity:1 !important;
 }
 </style>
+<style id="v117-instant">
+/* nothing slides, wipes or fades: the page is simply there when the logo is done */
+body.c-enter .app-main,
+body.c-enter #appMain,
+body.c-enter #tab-dashboard,
+body.c-enter #tab-dashboard *{
+  animation:none !important;
+  transform:none !important;
+  opacity:1 !important;
+  transition:none !important;
+}
+</style>
+<style id="v118-bars">
+@keyframes v118Bar{from{transform:scaleY(0);opacity:.35}to{transform:scaleY(1);opacity:1}}
+body.c-enter #tab-dashboard .mm-b > span{
+  transform-origin:bottom center;
+  animation:v118Bar .42s cubic-bezier(.2,.85,.3,1) both !important;
+}
+body.c-enter #tab-dashboard .mm-b > span:nth-child(1){animation-delay:0s !important}
+body.c-enter #tab-dashboard .mm-b > span:nth-child(2){animation-delay:.02s !important}
+body.c-enter #tab-dashboard .mm-b > span:nth-child(3){animation-delay:.04s !important}
+body.c-enter #tab-dashboard .mm-b > span:nth-child(4){animation-delay:.06s !important}
+body.c-enter #tab-dashboard .mm-b > span:nth-child(5){animation-delay:.08s !important}
+body.c-enter #tab-dashboard .mm-b > span:nth-child(6){animation-delay:.10s !important}
+body.c-enter #tab-dashboard .mm-b > span:nth-child(7){animation-delay:.12s !important}
+body.c-enter #tab-dashboard .mm-b > span:nth-child(8){animation-delay:.14s !important}
+body.c-enter #tab-dashboard .mm-b > span:nth-child(9){animation-delay:.16s !important}
+body.c-enter #tab-dashboard .mm-b > span:nth-child(10){animation-delay:.18s !important}
+body.c-enter #tab-dashboard .mm-b > span:nth-child(11){animation-delay:.20s !important}
+body.c-enter #tab-dashboard .mm-b > span:nth-child(12){animation-delay:.22s !important}
+body.c-enter #tab-dashboard .mm-b > span:nth-child(13){animation-delay:.24s !important}
+body.c-enter #tab-dashboard .mm-b > span:nth-child(14){animation-delay:.26s !important}
+body.c-enter #tab-dashboard .mm-b > span:nth-child(n+15){animation-delay:.28s !important}
+</style>
 </body>
 </html>
