@@ -9874,6 +9874,7 @@ function crmFeedbackSave(id) {
 <script id="v105-prev">
 (function () {
   var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var START = '2026-12';
   function readLog() { try { return JSON.parse(localStorage.getItem('dailyLog_v1') || '[]') || []; } catch (e) { return []; } }
   function sumMonth(k) {
     var c = 0, l = 0;
@@ -9888,13 +9889,22 @@ function crmFeedbackSave(id) {
     if (v >= 1000000) { return (Math.round(v / 100000) / 10) + ' مليون'; }
     return money(v / 1000) + ' ألف';
   }
+  function pad(n) { return String(n).padStart(2, '0'); }
   function build() {
     var host = document.getElementById('tab-calc');
     if (!host || document.getElementById('v105Prev')) return;
     var now = new Date();
-    var py = now.getFullYear(), pm = now.getMonth();
-    if (pm === 0) { py -= 1; pm = 12; }
-    var key = py + '-' + String(pm).padStart(2, '0');
+    var cy = now.getFullYear(), cm = now.getMonth() + 1;
+    var curKey = cy + '-' + pad(cm);
+    var py, pm, label;
+    if (curKey <= START) {
+      py = cy; pm = cm; label = 'الشهر الحالي';
+    } else {
+      py = cy; pm = cm - 1;
+      if (pm === 0) { py -= 1; pm = 12; }
+      label = 'الشهر اللي فات';
+    }
+    var key = py + '-' + pad(pm);
     var m = sumMonth(key);
     var target = parseFloat(localStorage.getItem('monthlyTarget')) || 0;
     var net = 0;
@@ -9902,7 +9912,7 @@ function crmFeedbackSave(id) {
     var box = document.createElement('div');
     box.id = 'v105Prev';
     box.innerHTML =
-      '<div class="v105-h"><span>الشهر اللي فات</span><b>' + MONTHS[pm - 1] + ' ' + py + '</b></div>' +
+      '<div class="v105-h"><span>' + label + '</span><b>' + MONTHS[pm - 1] + ' ' + py + '</b></div>' +
       '<div class="v105-grid">' +
         '<div class="v105-stat"><b>' + m.c + '</b><span>عقود</span><em>اتسجلت</em></div>' +
         '<div class="v105-stat"><b>' + (m.l ? kfmt(m.l) : '0') + '</b><span>ليميت</span><em>توتال</em></div>' +
