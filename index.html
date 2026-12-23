@@ -10191,12 +10191,29 @@ function crmFeedbackSave(id) {
   else setTimeout(start, 1800);
 })();
 </script>
-<style id="v120-bars-only">
-@keyframes v120Bar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-body.c-enter #tab-dashboard .mm-strip .mm-b > i{
-  transform-origin:bottom center;
-  animation:v120Bar .45s cubic-bezier(.2,.85,.3,1) calc(var(--d,0) * 1ms) both !important;
-}
-</style>
+<script id="v121-bars-once">
+(function () {
+  var done = false;
+  function run() {
+    if (done) return;
+    done = true;
+    var bars = document.querySelectorAll('#tab-dashboard .mm-strip .mm-b > i');
+    if (!bars.length) { done = false; return; }
+    for (var i = 0; i < bars.length; i++) {
+      try {
+        bars[i].animate(
+          [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }],
+          { duration: 450, delay: i * 18, easing: 'cubic-bezier(.2,.85,.3,1)', fill: 'both' }
+        );
+      } catch (e) {
+        bars[i].style.transform = 'none';
+      }
+    }
+  }
+  function arm() { setTimeout(run, 2350); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm);
+  else arm();
+})();
+</script>
 </body>
 </html>
