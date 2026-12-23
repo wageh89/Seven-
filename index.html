@@ -10158,5 +10158,38 @@ function crmFeedbackSave(id) {
   setInterval(function () { if (!document.getElementById('v109Calcs')) build(); }, 4000);
 })();
 </script>
+<script id="v112-zero-limit">
+(function () {
+  function maskZero(el) {
+    if (!el) return;
+    var raw = (el.textContent || '').replace(/[^0-9.\-]/g, '');
+    if (raw !== '' && parseFloat(raw) === 0 && el.textContent.trim() !== '\u2022\u2022\u2022') {
+      el.textContent = '\u2022\u2022\u2022';
+    }
+  }
+  function scan() {
+    maskZero(document.getElementById('dashMonthLimits'));
+    var prev = document.getElementById('v105Prev');
+    if (prev) {
+      var stats = prev.querySelectorAll('.v105-stat');
+      for (var i = 0; i < stats.length; i++) {
+        var lbl = stats[i].querySelector('span');
+        if (lbl && lbl.textContent.trim() === 'ليميت') maskZero(stats[i].querySelector('b'));
+      }
+    }
+  }
+  function start() {
+    scan();
+    var obs = new MutationObserver(function () { scan(); });
+    ['dashMonthLimits', 'v105Prev', 'tab-calc', 'appMain'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) obs.observe(el, { childList: true, subtree: true, characterData: true });
+    });
+    setInterval(scan, 2500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 1800); });
+  else setTimeout(start, 1800);
+})();
+</script>
 </body>
 </html>
