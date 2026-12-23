@@ -10218,5 +10218,10 @@ function crmFeedbackSave(id) {
 <style id="v122-kill-native">
 body.c-enter #tab-dashboard .mm-strip .mm-b > i{animation:none !important}
 </style>
+<style id="v124-only-columns">
+/* everything on the home page is static; the day columns are the only thing that moves (one-shot script) */
+body.c-enter #tab-dashboard *{animation:none !important}
+body.c-enter #tab-dashboard .mm-strip .mm-b > i{animation:none !important}
+</style>
 </body>
 </html>
