@@ -10233,27 +10233,5 @@ body.c-enter #tab-dashboard *:not(#__none__){animation:none !important}
 body.c-enter .tabbar{animation:none !important}
 body.c-enter #tab-dashboard{animation:none !important}
 </style>
-<script id="v129-bars-only">
-(function () {
-  var done = false;
-  function run() {
-    if (done) return;
-    var bars = document.querySelectorAll('#tab-dashboard .mm-strip .mm-b > i');
-    if (!bars.length) return;
-    done = true;
-    for (var i = 0; i < bars.length; i++) {
-      try {
-        bars[i].animate(
-          [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }],
-          { duration: 450, delay: i * 18, easing: 'cubic-bezier(.2,.85,.3,1)', fill: 'both' }
-        );
-      } catch (e) {}
-    }
-  }
-  function arm() { setTimeout(run, 2500); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm);
-  else arm();
-})();
-</script>
 </body>
 </html>
