@@ -10228,15 +10228,19 @@ body.c-enter #tab-dashboard .mm-strip .mm-b > i{animation:none !important}
 .tab-content.active{animation:none !important}
 #appMain,.app-main{animation:none !important}
 </style>
-<script id="v126-reveal-once">
+<style id="v127-really-off">
+body.c-enter #tab-dashboard *:not(#__none__){animation:none !important}
+body.c-enter .tabbar{animation:none !important}
+body.c-enter #tab-dashboard{animation:none !important}
+</style>
+<script id="v129-bars-only">
 (function () {
-  var shown = false;
-  function reveal() {
-    if (shown) return;
-    shown = true;
-    var d = document.getElementById('tab-dashboard');
-    if (d) d.style.visibility = 'visible';
+  var done = false;
+  function run() {
+    if (done) return;
     var bars = document.querySelectorAll('#tab-dashboard .mm-strip .mm-b > i');
+    if (!bars.length) return;
+    done = true;
     for (var i = 0; i < bars.length; i++) {
       try {
         bars[i].animate(
@@ -10246,19 +10250,10 @@ body.c-enter #tab-dashboard .mm-strip .mm-b > i{animation:none !important}
       } catch (e) {}
     }
   }
-  function arm() {
-    var d = document.getElementById('tab-dashboard');
-    if (d) d.style.visibility = 'hidden';
-    setTimeout(reveal, 2800);
-  }
+  function arm() { setTimeout(run, 2500); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm);
   else arm();
 })();
 </script>
-<style id="v127-really-off">
-body.c-enter #tab-dashboard *:not(#__none__){animation:none !important}
-body.c-enter .tabbar{animation:none !important}
-body.c-enter #tab-dashboard{animation:none !important}
-</style>
 </body>
 </html>
