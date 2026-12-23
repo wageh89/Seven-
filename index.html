@@ -10207,5 +10207,14 @@ body.c-enter #tab-dashboard > *{animation:none !important}
 body.c-enter #tab-dashboard{animation:v114PageIn .9s cubic-bezier(.22,.7,.3,1) both !important}
 body.c-enter .tabbar{animation:none !important;opacity:1 !important}
 </style>
+<style id="v115-clean-entry">
+/* hard cut out of the splash: no giant logo cross-fading over the page */
+#splashScreen{animation:splashOut .01s linear 2.30s forwards !important}
+.sp-wm,.sp-word,.sp-word span,.sp-lock{animation-duration:.25s !important}
+/* the big background watermark never sits over the dashboard */
+.wm{display:none !important}
+/* the page itself arrives in one smooth move */
+body.c-enter #tab-dashboard{animation:v114PageIn .55s cubic-bezier(.22,.7,.3,1) both !important}
+</style>
 </body>
 </html>
