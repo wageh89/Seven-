@@ -10223,5 +10223,42 @@ body.c-enter #tab-dashboard .mm-strip .mm-b > i{animation:none !important}
 body.c-enter #tab-dashboard *{animation:none !important}
 body.c-enter #tab-dashboard .mm-strip .mm-b > i{animation:none !important}
 </style>
+<style id="v125-no-tab-fade">
+/* the tab fade was re-firing and made the page blink out and back twice */
+.tab-content.active{animation:none !important}
+#appMain,.app-main{animation:none !important}
+</style>
+<script id="v126-reveal-once">
+(function () {
+  var shown = false;
+  function reveal() {
+    if (shown) return;
+    shown = true;
+    var d = document.getElementById('tab-dashboard');
+    if (d) d.style.visibility = 'visible';
+    var bars = document.querySelectorAll('#tab-dashboard .mm-strip .mm-b > i');
+    for (var i = 0; i < bars.length; i++) {
+      try {
+        bars[i].animate(
+          [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }],
+          { duration: 450, delay: i * 18, easing: 'cubic-bezier(.2,.85,.3,1)', fill: 'both' }
+        );
+      } catch (e) {}
+    }
+  }
+  function arm() {
+    var d = document.getElementById('tab-dashboard');
+    if (d) d.style.visibility = 'hidden';
+    setTimeout(reveal, 2800);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm);
+  else arm();
+})();
+</script>
+<style id="v127-really-off">
+body.c-enter #tab-dashboard *:not(#__none__){animation:none !important}
+body.c-enter .tabbar{animation:none !important}
+body.c-enter #tab-dashboard{animation:none !important}
+</style>
 </body>
 </html>
