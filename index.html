@@ -10191,5 +10191,14 @@ function crmFeedbackSave(id) {
   else setTimeout(start, 1800);
 })();
 </script>
+<style id="v113-one-move">
+/* one single entrance move on the dashboard: no staggered delays */
+body.c-enter #tab-dashboard *,
+body.c-enter #tab-dashboard > *{
+  animation-delay:0s !important;
+  animation-duration:.28s !important;
+}
+body.c-enter #tab-dashboard .mm-b span{animation-delay:0s !important;animation-duration:.28s !important}
+</style>
 </body>
 </html>
